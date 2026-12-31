@@ -2,13 +2,10 @@ name: Shopee Auto Post
 
 on:
   schedule:
-    # 09:15 / 11:45 / 13:15 / 15:15 / 17:45 / 19:45 Thailand time (UTC+7)
-    - cron: "15 2 * * *"
-    - cron: "45 4 * * *"
-    - cron: "15 6 * * *"
-    - cron: "15 8 * * *"
-    - cron: "45 10 * * *"
-    - cron: "45 12 * * *"
+    # 12:15 / 18:45 / 20:45 Thailand time (UTC+7)
+    - cron: "15 5 * * *"
+    - cron: "45 11 * * *"
+    - cron: "45 13 * * *"
   workflow_dispatch:
     inputs:
       mode:

@@ -2,6 +2,7 @@ name: Shopee Auto Post
 
 on:
   schedule:
+    # 12:15 / 18:45 / 20:45 Thailand time (UTC+7)
     - cron: "15 5 * * *"
     - cron: "45 11 * * *"
     - cron: "45 13 * * *"

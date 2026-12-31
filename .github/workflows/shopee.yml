@@ -1,0 +1,44 @@
+name: Shopee Auto Post
+
+on:
+  schedule:
+    - cron: "15 5 * * *"
+    - cron: "45 11 * * *"
+    - cron: "45 13 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry-run = test only, post = post for real"
+        type: choice
+        options: [dry-run, post]
+        default: dry-run
+
+permissions:
+  contents: write
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow requests
+      - name: Run poster
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.mode }}" = "dry-run" ]; then
+            python shopee_auto_post.py --dry-run
+          else
+            python shopee_auto_post.py --post
+          fi
+      - name: Save state
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add shopee_state.json || true
+          git diff --cached --quiet || git commit -m "update shopee state"
+          git push || true
